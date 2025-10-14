@@ -1,0 +1,15 @@
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+<div>
+    {{ form_label(form.username, 'Nom de l\'auteur') }}
+    {{ form_widget(form.username, {'attr': {'placeholder': 'Donner le nom'}}) }}
+</div>
+
+<div>
+    {{ form_label(form.email, 'Email') }}
+    {{ form_widget(form.email, {'attr': {'placeholder': "Donner l'email"}}) }}
+</div>
+
+{{ form_widget(form.submit) }}
+
+{{ form_end(form) }}

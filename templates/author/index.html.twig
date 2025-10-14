@@ -1,0 +1,25 @@
+{% if authors is defined and authors is not empty %}
+   <table border="1">
+    <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+    {% for author in authors %}
+        <tr>
+            <td> {{ author.username }}</td>
+            <td>{{ author.email }}</td>
+            <td>
+                <a href="{{ path('author_edit', {'id': author.id}) }}">edit</a>
+                <a href="{{ path('author_delete', {'id': author.id}) }}" 
+                       onclick="return confirm('Voulez-vous vraiment supprimer cet auteur ?');">
+                       Delete
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+    <p>Le tableau est vide ou non défini</p>
+{% endif %}

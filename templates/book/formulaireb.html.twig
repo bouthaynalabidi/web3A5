@@ -1,0 +1,29 @@
+<h2>Ajouter un livre</h2>
+
+{{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+<div>
+    {{ form_label(form.title, 'Titre du livre') }}
+    {{ form_widget(form.title, {'attr': {'placeholder': 'Entrer le titre du livre'}}) }}
+</div>
+
+<div>
+    {{ form_label(form.publicationDate, 'Date de publication') }}
+    {{ form_widget(form.publicationDate) }}
+</div>
+
+<div>
+    {{ form_label(form.category, 'Catégorie') }}
+    {{ form_widget(form.category) }}
+</div>
+
+<div>
+    {{ form_label(form.author, 'Auteur') }}
+    {{ form_widget(form.author) }}
+</div>
+
+<div>
+    {{ form_widget(form.submit) }}
+</div>
+
+{{ form_end(form) }}

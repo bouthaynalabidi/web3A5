@@ -1,0 +1,44 @@
+<hr>
+<h2>List of Books</h2>
+
+{% if books is defined and books|length > 0 %}
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Publication date</th>
+        <th>Published</th>
+        <th>Category</th>
+        <th>Author</th>
+        <th>Action</th>
+    </tr>
+    {% for book in books %}
+        <tr>
+            <td>{{ book.title }}</td>
+            <td>{{ book.publicationDate ? book.publicationDate|date('F j, Y H:i') : '' }}</td>
+            <td>{{ book.published ? 1 : 0 }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.author.username }}</td>
+            <td>
+                <a href="{{ path('book_edit', {'id': book.id}) }}">edit</a>
+                <a href="{{ path('book_delete', {'id': book.id}) }}" 
+                  onclick="return confirm('Are you sure you want to delete this book?');"> Delete </a>
+                <a href="{{ path('book_show', {'id': book.id}) }}">Show</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+
+<p>
+    Number of published books : {{ nbPublished }} <br>
+    Number of unpublished books : {{ nbUnpublished }}
+</p>
+
+{% else %}
+<p>No Books found</p>
+{% endif %}
+
+<p>
+    <a href="{{ path('book_add') }}">Create new</a>
+</p>
+
+<p>Figure 3 : Nombre de livres publiés et non publiés</p>

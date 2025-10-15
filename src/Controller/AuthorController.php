@@ -37,8 +37,8 @@ final class AuthorController extends AbstractController
      {
         $em  = $doctrine->getManager();
         $author = new Author();
-        $author->setUsername('bouthayna');
-        $author->setEmail('bouthayna.labidi@esprit.tn');
+        $author->setUsername('Ismail');
+        $author->setEmail('Ismailbien@esprit.tn');
         $em->persist($author);
         $em->flush();  
         return new Response('Author created with id '.$author->getId());
@@ -51,14 +51,11 @@ final class AuthorController extends AbstractController
     {
     $em  = $doctrine->getManager();
     $author = new Author();
-    $author->setUsername('Maman');
-    $author->setEmail('salwa.labidi@gmail.com');
+    $author->setUsername('Mahdi');
+    $author->setEmail('Mahdi.lgne@gmail.com');
 
     $em->persist($author);
     $em->flush();
-
-    // Message flash (optionnel)
-    $this->addFlash('success', 'Auteur ajouté avec succès.');
 
     // Redirection vers la liste
     return $this->redirectToRoute('app_author');

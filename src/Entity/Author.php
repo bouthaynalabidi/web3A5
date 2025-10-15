@@ -27,12 +27,13 @@ class Author
     /**
      * @var Collection<int, Book>
      */
-    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'author')]
+    #[ORM\OneToMany(targetEntity: Book::class, mappedBy: 'author', cascade: ['remove'])]
     private Collection $books;
 
     public function __construct()
     {
         $this->books = new ArrayCollection();
+         $this->nb_books = 0;
     }
 
     public function getId(): ?int
